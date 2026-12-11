@@ -174,10 +174,17 @@ function renderMenu() {
 function openNowBadge() {
   const el = document.getElementById("open-now");
   if (!el) return;
-  // Ωράριο 08:00 – 01:00: κλειστό μόνο 01:00 – 08:00
-  const h = new Date().getHours();
-  const open = h >= 8 || h < 1;
-  el.textContent = open ? "Ανοιχτά τώρα" : "Ανοίγουμε στις 08:00";
+  // Ώρα Ελλάδας, ανεξάρτητα από τη ζώνη ώρας της συσκευής του επισκέπτη
+  const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Athens", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date());
+  const get = (type) => Number(parts.find((p) => p.type === type).value);
+  const now = get("hour") * 60 + get("minute");
+  const o = toMin(SITE.openTime), c = toMin(SITE.closeTime);
+  // Αν το κλείσιμο είναι μετά τα μεσάνυχτα (π.χ. 08:00 – 01:00), το διάστημα «τυλίγει»
+  const open = o < c ? now >= o && now < c : now >= o || now < c;
+  el.textContent = open ? "Ανοιχτά τώρα" : `Ανοίγουμε στις ${SITE.openTime}`;
   el.classList.toggle("closed", !open);
 }
 
