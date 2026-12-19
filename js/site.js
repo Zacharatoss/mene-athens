@@ -4,6 +4,7 @@
 const NAV = [
   { href: "index.html", label: "Αρχική" },
   { href: "menu.html", label: "Μενού" },
+  { href: "events.html", label: "Events" },
   { href: "about.html", label: "Για εμάς" },
   { href: "contact.html", label: "Επικοινωνία" },
 ];
@@ -66,11 +67,12 @@ function renderFooter() {
         <div>
           <h4>Επικοινωνία</h4>
           <p><a href="${telHref}">${esc(SITE.phoneDisplay)}</a></p>
+          ${SITE.mobile ? `<p><a href="tel:${esc(SITE.mobile)}">${esc(SITE.mobileDisplay)}</a></p>` : ""}
           <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
           <p><a href="${igHref}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a></p>
         </div>
       </div>
-      <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(SITE.name)} · <a href="privacy.html">Πολιτική απορρήτου</a></div>
+      <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(SITE.name)} · ${esc(SITE.legalName)} · ΑΦΜ ${esc(SITE.vat)} · ΔΟΥ ${esc(SITE.taxOffice)} · ΓΕΜΗ ${esc(SITE.gemi)} · <a href="privacy.html">Πολιτική απορρήτου</a></div>
     </div>`;
 }
 

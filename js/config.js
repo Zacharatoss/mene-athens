@@ -11,13 +11,24 @@ const SITE = {
      π.χ. "images/logo.png". Όσο είναι κενό, εμφανίζεται το όνομα σε κείμενο. */
   logo: "images/logo.png",
 
-  address: "Παπαζαχαρίου 3, Καλλιθέα",
-  mapsQuery: "Παπαζαχαρίου 3, Καλλιθέα 176 74",
+  address: "Παπαζαχαρίου 3-5, Καλλιθέα",
+  mapsQuery: "Παπαζαχαρίου 3-5, Καλλιθέα 176 71",
 
-  phone: "6986239476",
-  phoneDisplay: "698 623 9476",
+  /* Κύριο τηλέφωνο: σε αυτό καλούν όλα τα κουμπιά «Κράτηση» / «Κάλεσε». */
+  phone: "2109242328",
+  phoneDisplay: "210 92 42 328",
 
-  email: "menea8ens26@gmail.com",
+  /* Κινητό (εμφανίζεται στο κάτω μέρος κάθε σελίδας). */
+  mobile: "6986239476",
+  mobileDisplay: "698 623 9476",
+
+  email: "mene.a8ens2026@gmail.com",
+
+  /* Νόμιμα στοιχεία επιχείρησης (εμφανίζονται στο κάτω μέρος κάθε σελίδας). */
+  legalName: "MEDITERRANEAN FOOD - COFFEE GROUP Ο.Ε.",
+  vat: "802383735",
+  taxOffice: "ΚΕΦΟΔΕ Αττικής",
+  gemi: "175398001000",
 
   instagram: "mene.a8ens",
 
@@ -32,7 +43,7 @@ const SITE = {
   /* Delivery: όταν έχετε link από το efood, βάλτε το εδώ (π.χ. "https://www.efood.gr/...").
      Όσο είναι κενό, το κουμπί δείχνει «Σύντομα». */
   delivery: [
-    { name: "efood", url: "" },
+    { name: "efood", url: "https://www.e-food.gr/delivery/kallithea/mini-athens-7236850" },
   ],
 
   /* Link για «Όλες οι κριτικές στο Google» (από το Google Business Profile). */
