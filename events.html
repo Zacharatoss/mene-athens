@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Events · Μήνη Athens</title>
+  <meta name="description" content="Quiz nights, πάρτι και βραδιές στη Μήνη Athens, Καλλιθέα. Δες πότε είναι το επόμενο event, κλείσε τραπέζι και δες τους νικητές των quiz.">
+  <meta name="theme-color" content="#44472B">
+  <link rel="canonical" href="https://zacharatoss.github.io/mene-athens/events.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Μήνη Athens">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:title" content="Events · Μήνη Athens">
+  <meta property="og:description" content="Quiz nights, πάρτι και βραδιές στη Μήνη. Παπαζαχαρίου 3-5, Καλλιθέα.">
+  <meta property="og:url" content="https://zacharatoss.github.io/mene-athens/events.html">
+  <meta property="og:image" content="https://zacharatoss.github.io/mene-athens/images/og-image.jpg">
+  <meta property="og:image:alt" content="Μήνη Athens, Καλλιθέα">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="quiz-page">
+  <!-- Τα events αλλάζουν ΜΟΝΟ στο js/events-data.js. Εδώ δεν χρειάζεται να αλλάξεις κάτι. -->
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- ΤΟ ΠΙΟ ΚΟΝΤΙΝΟ EVENT (ή «Σύντομα νέα events») -->
+    <section class="quiz-hero">
+      <div class="container" id="featured"></div>
+    </section>
+
+    <!-- ΕΠΟΜΕΝΑ EVENTS -->
+    <section class="section events-section" id="upcoming-section" hidden>
+      <div class="container">
+        <div class="day-head">
+          <h2>Επόμενα <em>events</em></h2>
+        </div>
+        <div id="upcoming" class="event-grid"></div>
+      </div>
+    </section>
+
+    <!-- ΠΡΟΗΓΟΥΜΕΝΟΙ ΝΙΚΗΤΕΣ QUIZ -->
+    <section class="section events-section" id="winners-section" hidden>
+      <div class="container">
+        <div class="day-head">
+          <h2>Προηγούμενοι <em>νικητές quiz</em></h2>
+          <p class="muted">Κάθε quiz night έχει τους νικητές του. Μπορεί η επόμενη να είναι η δική σου ομάδα.</p>
+        </div>
+        <div class="winners-grid">
+          <ol id="winners" class="winners-list"></ol>
+          <div class="wins-board">
+            <h3>Νίκες <em>ανά ομάδα</em></h3>
+            <ol id="wins"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <a class="btn btn-moon mobile-call" data-href="tel" href="#">Κράτηση τηλεφωνικά</a>
+
+  <script src="js/config.js"></script>
+  <script src="js/events-data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

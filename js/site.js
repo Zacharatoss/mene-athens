@@ -4,6 +4,7 @@
 const NAV = [
   { href: "index.html", label: "Αρχική" },
   { href: "menu.html", label: "Μενού" },
+  { href: "events.html", label: "Events" },
   { href: "about.html", label: "Για εμάς" },
   { href: "contact.html", label: "Επικοινωνία" },
 ];

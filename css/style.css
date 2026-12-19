@@ -19,6 +19,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* κρυμμένα στοιχεία μένουν κρυμμένα, ακόμα κι αν είναι κουμπιά */
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 64px); }
 body {
   margin: 0;
@@ -99,7 +100,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
 .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--ink); margin: 6px 0; transition: .2s var(--ease); }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {   /* μενού πλοήγησης: ☰ κάτω από 1000px */
   .nav-toggle { display: block; }
   .main-nav {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -346,3 +347,195 @@ a.delivery-btn:hover { transform: translateY(-3px); }
 .legal a { color: var(--moon); }
 .legal .updated { color: var(--muted); font-size: .9rem; }
 .legal .placeholder { background: rgba(221,190,55,.18); padding: 0 4px; border-radius: 4px; }
+
+/* =========================================================
+   EVENTS (σελίδα events.html + banner στην αρχική)
+   Χρώματα της αφίσας: λαδί #44472B, χρυσό #E8C524, κρεμ #F5F2E6
+   ========================================================= */
+.quiz-page, .quiz-scope {
+  --paper: #44472B;
+  --moon: #E8C524;
+  --ink: #F5F2E6;
+  --green: #383b22;
+  --green-deep: #2a2c19;
+  --dark: #23251a;
+  --muted: #d3d0bb;
+  --gold-text: linear-gradient(180deg, #fff6c4 0%, #f3d84a 38%, #E8C524 55%, #b48f12 100%);
+}
+
+.quiz-kicker {
+  display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--moon); margin-bottom: 14px;
+}
+.gold {
+  background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ----- Επόμενη βραδιά ----- */
+.quiz-hero { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--rule); }
+.quiz-hero::before, .quiz-hero::after {        /* λεπτές χρυσές γραμμές σαν της αφίσας */
+  content: ""; position: absolute; pointer-events: none;
+  width: 520px; aspect-ratio: 1; border: 1.5px solid rgba(232, 197, 36, .14); transform: rotate(45deg);
+}
+.quiz-hero::before { top: -300px; left: -260px; }
+.quiz-hero::after { bottom: -320px; right: -240px; }
+.quiz-hero-grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: center;
+}
+
+.quiz-poster {
+  display: block; padding: 10px; border-radius: 14px;
+  border: 2px solid var(--moon); background: var(--green);
+  box-shadow: inset 0 0 0 4px var(--green), inset 0 0 0 5px rgba(232,197,36,.45), 0 30px 60px -20px rgba(0,0,0,.55);
+  transition: transform .3s var(--ease);
+}
+.quiz-poster:hover { transform: translateY(-4px) rotate(-.4deg); }
+.quiz-poster img { width: 100%; height: auto; border-radius: 6px; }
+
+.quiz-title {
+  font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em;
+  font-size: clamp(3rem, 7vw, 5.6rem); line-height: .92; margin: 0 0 18px;
+}
+.quiz-title .gold { filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+.quiz-num {
+  display: inline-block; font-size: .5em; color: var(--ink); vertical-align: .9em;
+  transform: rotate(-6deg); text-shadow: 0 3px 0 rgba(0,0,0,.3);
+}
+.quiz-theme {
+  display: inline-block; margin: 0 0 26px; padding: 12px 22px; border-radius: 8px;
+  font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.45rem);
+  border: 2px solid var(--moon); background: var(--green);
+  box-shadow: inset 0 0 0 4px var(--green), inset 0 0 0 5px rgba(232,197,36,.4);
+}
+.quiz-when {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+  padding: 14px 0; margin-bottom: 26px;
+  border-top: 2px solid var(--moon); border-bottom: 2px solid var(--moon);
+  background: linear-gradient(90deg, rgba(0,0,0,.18), transparent);
+}
+.quiz-when strong { color: var(--moon); font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 800; }
+.quiz-when span { font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Αντίστροφη μέτρηση */
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 460px; margin-bottom: 26px; }
+.cd-cell {
+  text-align: center; padding: 12px 6px 10px; border-radius: 12px;
+  border: 1.5px solid rgba(232,197,36,.55); background: rgba(0,0,0,.16);
+}
+.cd-cell strong {
+  display: block; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--moon);
+}
+.cd-cell span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.cd-sec { opacity: .7; }
+.cd-msg { grid-column: 1 / -1; margin: 0; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+.cd-msg a { color: var(--moon); }
+.live-dot { width: 12px; height: 12px; border-radius: 50%; background: #e2513b; box-shadow: 0 0 0 4px rgba(226,81,59,.25); animation: pulse 1.4s infinite; flex: none; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(226,81,59,0); } }
+
+.quiz-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; max-width: 560px; }
+.quiz-box { padding: 14px 18px; border-radius: 12px; border: 1.5px solid rgba(232,197,36,.55); background: rgba(0,0,0,.12); }
+.quiz-box-label { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.quiz-box a { display: block; font-weight: 800; color: var(--moon); text-decoration: none; font-variant-numeric: tabular-nums; }
+.quiz-box a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .quiz-hero-grid { grid-template-columns: 1fr; }
+  .quiz-poster { width: min(100%, 380px); margin-inline: auto; }
+}
+@media (max-width: 480px) {
+  .countdown { gap: 6px; }
+  .quiz-boxes { grid-template-columns: 1fr; }
+}
+
+/* ----- Κουμπιά ημερολογίου & κοινοποίησης ----- */
+.share-btn {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px;
+  font: inherit; font-weight: 800; font-size: .92rem; text-decoration: none; cursor: pointer;
+  color: var(--ink); background: transparent; border: 2px solid var(--moon);
+  transition: background .15s, color .15s;
+}
+.share-btn:hover { background: var(--moon); color: var(--dark); }
+.cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.cal-row + .cal-row { margin-top: 12px; }
+.cal-row > span { font-size: .9rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.cal-row .share-btn { min-height: 38px; padding: 0 14px; font-size: .85rem; }
+
+/* ----- Ακυρωμένο event ----- */
+.badge-cancelled {
+  display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
+  font-weight: 800; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase;
+  background: #a84632; color: #fff;
+}
+.is-cancelled .quiz-poster img, .is-cancelled .event-card-poster img { filter: grayscale(.85) brightness(.75); }
+.is-cancelled .quiz-title .gold, .is-cancelled h3 { text-decoration: line-through; text-decoration-thickness: 3px; }
+.featured .muted a { color: var(--moon); }
+
+/* ----- Κανένα event ----- */
+.events-empty { max-width: 640px; margin-inline: auto; text-align: center; padding: clamp(24px, 6vw, 72px) 0; }
+.events-empty .moon { width: 48px; height: 48px; margin: 0 auto 20px; }
+.events-empty h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+.events-empty h1 em { color: var(--moon); }
+.events-empty p { color: var(--muted); font-size: 1.1rem; font-weight: 600; }
+.events-empty a { color: var(--moon); font-weight: 800; }
+
+/* ----- Επόμενα events ----- */
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+.event-card {
+  display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: start;
+  padding: 18px; border-radius: 18px; border: 1.5px solid rgba(232,197,36,.55); background: rgba(0,0,0,.12);
+}
+.event-card-poster img, .event-ph {
+  display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: top;
+  border-radius: 10px; border: 2px solid var(--moon);
+}
+.event-ph { display: grid; place-items: center; background: var(--green); font-weight: 800; color: var(--moon); text-align: center; padding: 8px; }
+.event-card-body { display: grid; gap: 8px; justify-items: start; }
+.event-card-body .quiz-kicker { margin: 0; }
+.event-card h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.event-card-when { margin: 0; font-weight: 800; color: var(--moon); }
+.event-card-info { margin: 0; color: var(--muted); }
+.event-card .countdown--mini { grid-template-columns: repeat(4, 58px); margin: 4px 0; }
+@media (max-width: 520px) {
+  .event-card { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px; }
+  .event-card .countdown--mini { grid-template-columns: repeat(4, 1fr); width: 100%; }
+}
+
+/* ----- Προηγούμενοι νικητές ----- */
+.winners-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+.winners-list { list-style: none; margin: 0; padding: 0; }
+.winners-list li { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.winners-list li:first-child { padding-top: 0; }
+.winners-meta { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.winners-team { font-size: 1.25rem; color: var(--moon); }
+.trophy { margin-right: 8px; }
+.wins-board { padding: clamp(20px, 3vw, 30px); border-radius: 18px; border: 1.5px dashed rgba(232,197,36,.55); }
+.wins-board h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-top: 0; }
+.wins-board h3 em { color: var(--moon); }
+.wins-board ol { list-style: none; margin: 0; padding: 0; counter-reset: w; }
+.wins-board li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-weight: 700; counter-increment: w; }
+.wins-board li::before { content: counter(w) "."; color: var(--muted); min-width: 1.6em; }
+.wins-board li span { flex: 1; }
+.wins-board li strong { color: var(--moon); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wins-board li:last-child { border-bottom: 0; }
+@media (max-width: 860px) { .winners-grid { grid-template-columns: 1fr; } }
+
+/* ----- Banner στην αρχική ----- */
+.quiz-teaser { background: var(--paper); border-bottom: 2px solid var(--moon); border-top: 2px solid var(--moon); color: var(--ink); }
+.quiz-teaser-inner { display: grid; grid-template-columns: auto 1fr auto auto; gap: clamp(16px, 3vw, 36px); align-items: center; padding: 22px 0; }
+.quiz-teaser-poster { width: 84px; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: top; border-radius: 8px; border: 2px solid var(--moon); }
+.quiz-teaser-text { display: grid; gap: 2px; }
+.quiz-teaser-text .quiz-kicker { margin: 0; }
+.quiz-teaser-theme { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 800; line-height: 1.2; }
+.quiz-teaser-when { color: var(--muted); font-weight: 700; }
+.countdown--mini { margin: 0; gap: 6px; max-width: none; grid-template-columns: repeat(4, 64px); }
+.countdown--mini .cd-cell { padding: 8px 4px 6px; }
+.countdown--mini .cd-cell strong { font-size: 1.5rem; }
+.countdown--mini .cd-cell span { font-size: .7rem; }
+.countdown--mini .cd-msg { font-size: 1rem; max-width: 34ch; }
+@media (max-width: 900px) {
+  .quiz-teaser-inner { grid-template-columns: auto 1fr; }
+  .quiz-teaser .countdown--mini, .quiz-teaser .btn { grid-column: 1 / -1; }
+  .countdown--mini { grid-template-columns: repeat(4, 1fr); }
+}
