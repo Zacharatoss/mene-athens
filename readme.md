@@ -26,7 +26,7 @@ Live: https://zacharatoss.github.io/mene-athens/
 - [ ] `googleReviewsUrl` στο `js/config.js`
 - [ ] Link για efood όταν υπάρχει
 - [ ] Πραγματικές φωτογραφίες και κείμενο «Για εμάς»
-- [ ] Συμπλήρωση επωνυμίας και ΑΦΜ στο `privacy.html` (κίτρινα σημεία)
+- [x] Συμπλήρωση επωνυμίας και ΑΦΜ στο `privacy.html` (κίτρινα σημεία)
 - [ ] Όταν μπουν δικές σας φωτογραφίες, σβήστε την ενότητα «Φωτογραφίες» (Unsplash) από το `privacy.html`
 
 ## Events (`events.html`)
